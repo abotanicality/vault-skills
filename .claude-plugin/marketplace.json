@@ -24,6 +24,11 @@
       "name": "wilco-curate",
       "source": "./plugins/wilco-curate",
       "description": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault; distill-skill turns a session into a new or improved skill"
+    },
+    {
+      "name": "wilco-memory",
+      "source": "./plugins/wilco-memory",
+      "description": "Memory skills: gbrain"
     }
   ]
 }

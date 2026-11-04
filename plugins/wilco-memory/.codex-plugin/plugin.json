@@ -1,0 +1,15 @@
+{
+  "name": "wilco-memory",
+  "version": "0.1.0",
+  "description": "Memory skills: gbrain reads and writes my personal brain over MCP",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wilco-memory",
+    "shortDescription": "Read and write my personal brain: gbrain",
+    "category": "Productivity"
+  }
+}
