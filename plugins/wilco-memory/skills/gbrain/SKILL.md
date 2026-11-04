@@ -68,6 +68,12 @@ field: read it and follow it.
   `remember` or `recall`; never a page slug). It expires with an audit trail and
   does not delete. Re-forgetting is safe.
 
+Facts are not pages. `remember` stores one short statement, not a note, and
+these seven verbs cannot create or edit pages. For "capture my meeting with X",
+save only the durable facts and commitments as separate facts, each with
+`entity` set, and tell the user no note page was created. Check
+`request_tools` for a page-writing tool before saying a page cannot be written.
+
 ## 3. How to use it
 
 1. For a question about the user's own world, call `recall` first, using names
@@ -77,6 +83,11 @@ field: read it and follow it.
 3. Search may be keyword-only (the notice `degraded_recall` says so). A thin or
    empty result then means "not found with this search", not "the brain has
    nothing". Retry with alternate names, spellings and synonyms before saying so.
+   Keyword search matches distinctive terms, not descriptions: a phrase like
+   "people companies projects meetings" returns nothing. Search one name or one
+   or two distinctive words at a time.
+   Pages are filed by main subject (for example `people/`, `companies/`,
+   `projects/`, `meetings/`), so slug guesses and retries should follow that.
 4. Results are limited to what this connection may see. Do not claim something is
    absent from the brain, only that it was not found with this access.
 
