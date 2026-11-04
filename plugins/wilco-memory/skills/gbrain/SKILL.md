@@ -1,6 +1,6 @@
 ---
 name: gbrain
-description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember or forget something. Reads and writes the user's personal brain through the gbrain MCP server (tools recall, entity, remember, forget, synthesize, context_pack, delta). Not for coding tasks, file edits, or questions about the current repo.
+description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember or forget something. Reads and writes the user's personal brain through the gbrain MCP server (tools recall, entity, remember, forget, synthesize, context_pack, delta). This is the user's only notes store: do not also search local vaults or the second-brain skill. Not for coding tasks, file edits, or questions about the code in the current repo, as opposed to the user's notes.
 ---
 
 # GBrain: the user's personal knowledge brain (MCP)
@@ -43,7 +43,9 @@ field: read it and follow it.
 - **`context_pack`**: `context_pack(entities)` (comma-separated, max 8) returns
   one budget-packed bundle of cards, open threads and recent facts. Use at the
   start of a task that centers on specific people or projects, or after context
-  is compacted.
+  is compacted. (The server's own contract suggests calling it at session
+  start; this skill deliberately waits for a task that names entities, because
+  a skill cannot run before it loads. Do not "correct" this.)
 - **`delta`**: `delta(since)` returns what changed since a time: pages, facts,
   thread events. Use for "what's new since I last looked".
 
@@ -63,7 +65,7 @@ field: read it and follow it.
   company or project, otherwise entity-scoped recall will not find it. Optional:
   `kind` (event, preference, commitment, belief, fact), `ttl` ("30d", "12h" or
   an ISO timestamp; not ISO durations), `valid_from`, `visibility`
-  (`world` default: readable by every connected agent; `private`).
+  (`world` default: readable by every connected agent; `private`: see §4).
 - **`forget`**: `forget(id, reason?)` expires a fact by its `fact_id` (from
   `remember` or `recall`; never a page slug). It expires with an audit trail and
   does not delete. Re-forgetting is safe.
@@ -71,8 +73,10 @@ field: read it and follow it.
 Facts are not pages. `remember` stores one short statement, not a note, and
 these seven verbs cannot create or edit pages. For "capture my meeting with X",
 save only the durable facts and commitments as separate facts, each with
-`entity` set, and tell the user no note page was created. Check
-`request_tools` for a page-writing tool before saying a page cannot be written.
+`entity` set, and tell the user no note page was created. If `capture` (quick
+note, auto-slugged, safe to repeat) or `put_page` is callable, use it for the
+note. Look for them in `request_tools`, and if a call fails, see "Survey the
+brain" below.
 
 ## 3. How to use it
 
@@ -86,19 +90,38 @@ save only the durable facts and commitments as separate facts, each with
    Keyword search matches distinctive terms, not descriptions: a phrase like
    "people companies projects meetings" returns nothing. Search one name or one
    or two distinctive words at a time.
-   Pages are filed by main subject (for example `people/`, `companies/`,
-   `projects/`, `meetings/`), so slug guesses and retries should follow that.
+   Pages are usually filed by main subject (for example `people/alice-example`),
+   though flat slugs such as `test-note` exist. Take real slugs from `delta` or
+   `recall` results. Use name guesses only as plain keywords or in `entity`;
+   none of the seven verbs fetches a page by slug.
 4. Results are limited to what this connection may see. Do not claim something is
    absent from the brain, only that it was not found with this access.
+
+## Survey the brain
+
+For "what's in my brain?", list it; do not describe the intended design.
+
+- Call `delta` with a very old `since` (for example `2000-01-01T00:00:00Z`). It
+  returns every page's slug, title and update time. An empty result means no
+  pages are visible to this connection.
+- `schema_stats`, `sources_list`, `list_pages` and `get_page` may appear in
+  `request_tools` but not be callable, because a connection exposes only the
+  surface it was granted (the seven verbs, a starter set, or everything). If a
+  call fails, tell the user the tool exists but is not exposed to this
+  connection, and give them the admin command to run on the brain host:
+  `gbrain auth rescope-client <client_id> --surface full`. Do not run it, and do
+  not guess at the brain's contents.
 
 ## 4. Writing rules
 
 - Write only when the user asks, or states a durable fact or preference worth
   keeping. Do not write on your own initiative.
 - Never store credentials, tokens, keys, or transient task state.
-- Facts default to world-readable by every agent on this brain. Use
-  `visibility: "private"` for anything the user would not want other agents or
-  other people with access to see, and say what you chose.
+- Save facts as `world` (the default). Over MCP, `private` facts cannot be read
+  back by any agent, so a `private` save is effectively write-only. If a fact is
+  sensitive, ask the user before saving it and say it will be visible to every
+  connected agent. Use `private` only if the user wants a write-only fact, and
+  say what you chose.
 - Confirm back in one line what was saved (fact, entity, expiry).
 - If a write is refused (the connection may be read-only), say so. Do not retry
   or look for a workaround.
@@ -106,7 +129,10 @@ save only the durable facts and commitments as separate facts, each with
 ## 5. Do not
 
 - Do not use this skill for coding tasks, file edits, or questions about the
-  current repository.
+  code in the current repository. A question about the user's notes still
+  belongs here even when asked from inside a repository.
+- Do not look in local markdown vaults or other note skills for the user's
+  notes. The brain is the only source; if it has nothing, say so.
 - Do not run the `gbrain` CLI locally or change server configuration. The brain
   runs on a remote host and is administered there. `forget` only expires; removing
   text outright is an owner-only action that is not available over MCP.
