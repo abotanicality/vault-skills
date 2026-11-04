@@ -1,0 +1,21 @@
+name: validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan files for personal data
+        run: python3 scripts/pii_check.py
+      - name: Scan commit authors and messages for personal data
+        run: python3 scripts/pii_check.py --history
+      - name: Test the scanner
+        run: python3 scripts/test_pii_check.py
+      - name: Validate plugins and skills
+        run: python3 scripts/validate.py

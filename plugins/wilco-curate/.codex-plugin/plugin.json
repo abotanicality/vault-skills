@@ -1,0 +1,15 @@
+{
+  "name": "wilco-curate",
+  "version": "0.2.1",
+  "description": "Keep the vault current: harvest-skills proposes custom skills from an agent for the vault",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wilco-curate",
+    "shortDescription": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault",
+    "category": "Coding"
+  }
+}

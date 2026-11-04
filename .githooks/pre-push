@@ -1,0 +1,5 @@
+#!/bin/sh
+# Last gate before data leaves the machine: scan files and commit metadata.
+root=$(git rev-parse --show-toplevel) || exit 1
+python3 "$root/scripts/pii_check.py" || exit 1
+python3 "$root/scripts/pii_check.py" --history || exit 1

@@ -1,0 +1,29 @@
+{
+  "name": "vault-skills",
+  "description": "Personal skills and plugins for my LLMs and agents",
+  "owner": {
+    "name": "abotanicality"
+  },
+  "plugins": [
+    {
+      "name": "wilco-plan",
+      "source": "./plugins/wilco-plan",
+      "description": "Decide before coding: pstack-design and grill-me"
+    },
+    {
+      "name": "wilco-build",
+      "source": "./plugins/wilco-build",
+      "description": "Write, test and finish code: pstack-code, pstack-verify, pstack-workflow and tdd"
+    },
+    {
+      "name": "wilco-writing",
+      "source": "./plugins/wilco-writing",
+      "description": "Prose skills: bro and unslop"
+    },
+    {
+      "name": "wilco-curate",
+      "source": "./plugins/wilco-curate",
+      "description": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault"
+    }
+  ]
+}

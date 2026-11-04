@@ -1,0 +1,9 @@
+{
+  "name": "wilco-writing",
+  "description": "Writing skills: restate the last message in plain language (bro) and remove AI tells (unslop)",
+  "version": "0.4.1",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT"
+}

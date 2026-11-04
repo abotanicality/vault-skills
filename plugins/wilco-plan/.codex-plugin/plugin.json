@@ -1,0 +1,15 @@
+{
+  "name": "wilco-plan",
+  "version": "0.2.1",
+  "description": "Skills for deciding before coding: pstack-design and grill-me",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wilco-plan",
+    "shortDescription": "Decide before coding: pstack-design and grill-me",
+    "category": "Coding"
+  }
+}

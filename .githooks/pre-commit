@@ -1,0 +1,5 @@
+#!/bin/sh
+# Block commits that add personal data, then run the repo validator.
+root=$(git rev-parse --show-toplevel) || exit 1
+python3 "$root/scripts/pii_check.py" --staged || exit 1
+python3 "$root/scripts/validate.py" || exit 1

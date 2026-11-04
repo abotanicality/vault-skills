@@ -1,0 +1,15 @@
+{
+  "name": "wilco-writing",
+  "version": "0.4.1",
+  "description": "Writing skills: restate the last message in plain language (bro) and remove AI tells (unslop)",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wilco-writing",
+    "shortDescription": "Prose skills: bro and unslop",
+    "category": "Coding"
+  }
+}

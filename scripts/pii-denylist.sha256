@@ -1,0 +1,9 @@
+# SHA-256 of lowercase tokens that must never appear in any tracked file, path,
+# commit message, or commit author. Hashes keep the terms themselves out of the repo.
+# Add one with:  python3 scripts/pii_check.py --hash <term>
+# Terms with spaces or odd punctuation: put plaintext in the untracked .pii-denylist instead.
+a67297e226b7fccd723e02ed964d7c31ce521fd5783560c85733195c4b8fd5d9
+65aa4cb4c1a995486dcc932c3a11ab0cf92d36207f9eaf0cbc6409f67a661f57
+69686dfee932bc49e86ada5ae11f47ce094ffd34229d62c181d46e48908f7b56
+e0d6ee4f4b5e28ff062d5cea2f19ede03f4cc4da03f4fe8639b350c8909e5469
+f34bead20bfdc357144f41b9b2c91270602fd1895388313676a0564908e5a374

@@ -1,0 +1,9 @@
+{
+  "name": "wilco-build",
+  "description": "Skills for writing, testing and finishing code: pstack-code, pstack-verify, pstack-workflow and tdd",
+  "version": "0.4.1",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT"
+}

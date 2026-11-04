@@ -1,0 +1,9 @@
+{
+  "name": "wilco-plan",
+  "description": "Skills for deciding before coding: pstack-design and grill-me",
+  "version": "0.2.1",
+  "author": {
+    "name": "abotanicality"
+  },
+  "license": "MIT"
+}
