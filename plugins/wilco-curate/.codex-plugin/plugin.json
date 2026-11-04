@@ -1,7 +1,7 @@
 {
   "name": "wilco-curate",
-  "version": "0.2.1",
-  "description": "Keep the vault current: harvest-skills proposes custom skills from an agent for the vault",
+  "version": "0.3.0",
+  "description": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault; distill-skill turns a session into a new or improved skill",
   "author": {
     "name": "abotanicality"
   },
@@ -9,7 +9,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "wilco-curate",
-    "shortDescription": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault",
+    "shortDescription": "Keep the vault current: harvest-skills proposes an agent's custom skills for the vault; distill-skill turns a session into a skill",
     "category": "Coding"
   }
 }

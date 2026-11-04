@@ -1,6 +1,6 @@
 ---
 name: harvest-skills
-description: "Use when asked to review this agent's custom skills for the vault, or on a scheduled harvest run. Finds skills I customised on this agent that vault-skills lacks, proposes a curated add/adapt/skip list, and after my approval adds them through a PR. Works in the main agent; spawns no sub-agents."
+description: "Use when asked to review this agent's custom skills for the vault, or on a scheduled harvest run. Finds skills I customised on this agent that vault-skills lacks, proposes a curated add/adapt/skip list, and after my approval adds them through a PR. Works in the main agent; spawns no sub-agents. To write or improve a skill from a session, use distill-skill."
 ---
 
 # Harvest skills
