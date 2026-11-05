@@ -1,6 +1,6 @@
 ---
 name: gbrain
-description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember, forget or save a note. Reads and writes the user's personal brain through the gbrain MCP server (verbs recall, entity, remember, forget, synthesize, context_pack, delta; plus search, get_page, put_page, capture when exposed). This is the user's only notes store: do not also search local vaults or the second-brain skill. Not for coding tasks, file edits, or questions about the code in the current repo, as opposed to the user's notes.
+description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember, forget, save a note, capture a meeting, or create or update a person or company page. Reads and writes the user's personal brain through the gbrain MCP server (verbs recall, entity, remember, forget, synthesize, context_pack, delta; plus search, get_page, put_page, capture when exposed). This is the user's only notes store: do not also search local vaults or the second-brain skill. Not for coding tasks, file edits, or questions about the code in the current repo, as opposed to the user's notes.
 ---
 
 # GBrain: the user's personal knowledge brain (MCP)
@@ -93,6 +93,17 @@ read-then-write protocol, `content_origin`, and how to report what was saved.
 If none is callable, then for "capture my meeting with X" save only the durable
 facts and commitments as separate facts, each with `entity` set, and tell the
 user no note page was created. Never cram a whole meeting into one fact.
+
+### Workflows (load only when the request matches)
+
+Each needs the page tools from this section; without them, fall back to saving
+separate facts.
+
+- Capture a meeting from a transcript or notes: [meeting-capture.md](meeting-capture.md).
+- Create or update a person or company page: [enrich-people-companies.md](enrich-people-companies.md).
+- "Fill my brain from my email, calendar or contacts": [cold-start-from-email.md](cold-start-from-email.md).
+  Only on an explicit request. It is a host-side import with consent per source,
+  and you never handle credentials.
 
 ## 4. How to look things up
 
