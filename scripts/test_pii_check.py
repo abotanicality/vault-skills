@@ -31,6 +31,10 @@ class ScanTests(unittest.TestCase):
 
     def test_secrets(self):
         self.assertIn("api-key", kinds("key ghp_" + "a" * 30))
+        self.assertIn("api-key", kinds("key sk-" + "a" * 20))
+        self.assertIn("api-key", kinds("key sk_live_" + "a" * 20))
+        self.assertIn("api-key", kinds("key pk_live_" + "a" * 20))
+        self.assertNotIn("api-key", kinds("a skill-versus-memory criterion"))
         self.assertIn("private-key", kinds("-----BEGIN RSA " + "PRIVATE KEY-----"))
         self.assertIn("secret-assignment", kinds("pass" + "word = hunter2hunter2"))
 
