@@ -27,6 +27,7 @@ Review the session for three kinds of lesson only:
 Route the rest:
 
 - Facts about one project or machine go to `AGENTS.md` or memory. Say so and give the one-line text with placeholders; do not make a skill of them.
+- A preference of a sentence or two that needs no trigger or steps goes to `AGENTS.md` or memory. Make a skill only when the lesson is a procedure or format worth loading on a trigger.
 - One-offs unlikely to recur are dropped.
 
 Merge lessons that are one procedure into one lesson. If nothing qualifies, say so and stop.
@@ -35,10 +36,11 @@ If the session shows a secret, never repeat its value. Tell me it appeared and s
 
 ## 2. Compare
 
-Find the vault clone using only the "Find the clone" section of [../harvest-skills/workflow.md](../harvest-skills/workflow.md). Ignore the rest of that file, and do not run `preflight.py` or fetch yet, because both write. If there is none, print the proposal below as text, write nothing, and say what blocked it.
+Find the vault clone using only the "Find the clone" section of [../harvest-skills/workflow.md](../harvest-skills/workflow.md). Ignore the rest of that file. Do not clone, run `preflight.py` or fetch at this stage, because each writes, and ignore its "clone it to `~/vault-skills`" step. If there is no clone, print the proposal below as text, write nothing, and say what blocked it. Mark the proposal provisional: the vault comparison, the `AGENTS.md` rules and the template were not checked, and step 4 must check them before any write.
 
-Compare each lesson against the skills in the clone first, then the skills this agent reports as installed.
+Compare each lesson against the skills in the clone first, then the skills this agent has installed, reading their `SKILL.md` files, not only their listed descriptions. Reading is allowed; editing them is not.
 
+- A skill states only part of the lesson: propose an edit that adds only the missing part, and quote the covered part.
 - A skill already states the lesson: verdict **no change**, quoting the existing line.
 - One skill clearly covers the topic: propose an **edit** to it.
 - None does: propose a **new skill**.
@@ -57,7 +59,7 @@ Read `AGENTS.md` in the clone and apply [practices.md](practices.md). Then post,
 
 ## 4. After approval
 
-Do only the items I approved. Before writing, check the clone has no uncommitted changes unrelated to this work; if it does, stop and tell me.
+Do only the items I approved. If step 2 found no clone, my approval covers cloning now: follow the "Find the clone" section including its clone step, then check the `AGENTS.md` rules and the template that the provisional proposal skipped, and revise the proposal if they change it. Before writing, check the clone has no uncommitted changes unrelated to this work; if it does, stop and tell me.
 
 1. For a new skill, start from `templates/skill/SKILL.md` in the clone. Place it in the best-fit plugin and say why; if none fits, propose a new plugin and wait.
 2. Do the housekeeping `AGENTS.md` requires: bump `version` in both manifests, add the plugin README row for a new skill, and run `python3 scripts/validate.py --write-index` if a skill was added or a description changed.
