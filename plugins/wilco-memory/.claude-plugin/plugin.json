@@ -1,7 +1,7 @@
 {
   "name": "wilco-memory",
   "description": "Memory skills: gbrain reads and writes my personal brain over MCP",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "abotanicality"
   },
