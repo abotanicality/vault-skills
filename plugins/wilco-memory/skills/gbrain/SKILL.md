@@ -1,6 +1,6 @@
 ---
 name: gbrain
-description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember, forget, save a note, capture a meeting, or create or update a person or company page. Reads and writes the user's personal brain through the gbrain MCP server (verbs recall, entity, remember, forget, synthesize, context_pack, delta; plus search, get_page, put_page, capture when exposed). This is the user's only notes store: do not also search local vaults or the second-brain skill. Not for coding tasks, file edits, or questions about the code in the current repo, as opposed to the user's notes.
+description: Use when the user asks about their own notes, people, companies, meetings, past decisions, projects or saved facts ("what do I know about X", "who is X", "what did we decide about Y", "remind me what I noted"), or asks to remember, forget, save a note, capture a meeting, create or update a person or company page, or decide where a page should be filed, how to organise the brain, or to tidy it up. Reads and writes the user's personal brain through the gbrain MCP server (verbs recall, entity, remember, forget, synthesize, context_pack, delta; plus search, get_page, put_page, capture when exposed). This is the user's only notes store: do not also search local vaults or the second-brain skill. Not for coding tasks, file edits, or questions about the code in the current repo, as opposed to the user's notes.
 ---
 
 # GBrain: the user's personal knowledge brain (MCP)
@@ -90,6 +90,9 @@ its entity already has a page. To save a note or page, see §3.
 If `capture`, `put_page`, `edit_page` or `append_page` are callable, use them
 for notes, and read [writing-pages.md](writing-pages.md) first: it has the
 read-then-write protocol, `content_origin`, and how to report what was saved.
+Also read [filing.md](filing.md) before choosing a folder or slug, and when
+asked to tidy or reorganise the brain: it sets the folders, slug rules and
+frontmatter.
 If none is callable, then for "capture my meeting with X" save only the durable
 facts and commitments as separate facts, each with `entity` set, and tell the
 user no note page was created. Never cram a whole meeting into one fact.
@@ -119,8 +122,9 @@ separate facts.
    or two distinctive words at a time. When `search` is callable, use
    `match: "keyword"` with quoted names joined by OR (`"Alice" OR "Acme"`) to
    list every page matching any of them.
-4. Pages are usually filed by main subject (for example `people/alice-example`),
-   though flat slugs such as `test-note` exist. Take real slugs from `delta`,
+4. Pages are filed by type under the folders in [filing.md](filing.md) (for
+   example `people/alice-example`, `meetings/2026-11-06-acme-intro`), though
+   older flat slugs such as `test-note` exist. Take real slugs from `delta`,
    `recall` or `search` results. When `get_page` is not callable, use name
    guesses only as plain keywords or in `entity`: none of the seven verbs
    fetches a page by slug.

@@ -37,8 +37,8 @@ different things; save whichever the user meant.
    text.
 4. **Retries.** Keep one `request_id` (a UUID) per write and reuse it only to
    retry with identical arguments. `append_page` needs a fresh one per append.
-5. **Slug and content.** Use lowercase, hyphenated slugs filed by main subject
-   (`people/alice-example`, `companies/acme-example`, `projects/...`). Put the
+5. **Slug and content.** Choose the folder and slug by [filing.md](filing.md)
+   (`people/alice-example`, `companies/acme-example`, `meetings/...`). Put the
    source of each claim inline, for example `[Source: user, 2026-11-04]`. Link
    existing people and companies with `[[people/alice-example]]`; remote writes
    turn links to existing pages into mentions and skip typed links.
