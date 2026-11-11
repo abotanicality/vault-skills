@@ -1,0 +1,14 @@
+{
+  "name": "wilco-design",
+  "version": "0.1.0",
+  "description": "Design and animation skills: stageshow for faux product UI, design-unslop for unslopping UI, and Emil Kowalski's animation and interaction skills",
+  "author": {
+    "name": "abotanicality"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wilco-design",
+    "shortDescription": "Design skills: stageshow, design-unslop, Emil animation",
+    "category": "Coding"
+  }
+}

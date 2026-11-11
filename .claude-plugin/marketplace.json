@@ -29,6 +29,11 @@
       "name": "wilco-memory",
       "source": "./plugins/wilco-memory",
       "description": "Memory skills: gbrain"
+    },
+    {
+      "name": "wilco-design",
+      "source": "./plugins/wilco-design",
+      "description": "Design skills: stageshow, design-unslop and Emil Kowalski animation skills"
     }
   ]
 }
