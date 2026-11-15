@@ -34,6 +34,11 @@
       "name": "wilco-design",
       "source": "./plugins/wilco-design",
       "description": "Design skills: stageshow, design-unslop and Emil Kowalski animation skills"
+    },
+    {
+      "name": "wilco-coach",
+      "source": "./plugins/wilco-coach",
+      "description": "Coaching skills: habit-coach"
     }
   ]
 }
