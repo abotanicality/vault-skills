@@ -38,7 +38,7 @@
     {
       "name": "wilco-coach",
       "source": "./plugins/wilco-coach",
-      "description": "Coaching skills: habit-coach"
+      "description": "Coaching skills: habit-coach and socratic-tutor"
     }
   ]
 }

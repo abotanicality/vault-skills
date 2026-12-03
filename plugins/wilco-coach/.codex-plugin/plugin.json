@@ -1,7 +1,7 @@
 {
   "name": "wilco-coach",
-  "version": "0.1.0",
-  "description": "Coaching skills: habit-coach builds and breaks habits and reviews goals through conversation, with no daily logs",
+  "version": "0.2.0",
+  "description": "Coaching skills: habit-coach builds and breaks habits and reviews goals through conversation, with no daily logs; socratic-tutor teaches a topic to mastery with a skill map",
   "author": {
     "name": "abotanicality"
   },
@@ -9,7 +9,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "wilco-coach",
-    "shortDescription": "Coach habits and goals: habit-coach",
+    "shortDescription": "Coach habits and goals, and tutor topics: habit-coach, socratic-tutor",
     "category": "Productivity"
   }
 }
